@@ -331,6 +331,9 @@ function buildTerminal(win, body, args = {}) {
     zoom: d => { fontSize = Math.max(9, Math.min(24, fontSize + d)); root.style.fontSize = `${fontSize}px`; },
   };
   win.api = api;
+  // a command passed at launch (Spotlight, Finder "Open in Terminal") runs on open,
+  // not only when an existing window is reused via onArgs
+  if (args.run) setTimeout(() => run(args.run), 60);
   return api;
 }
 
