@@ -1,106 +1,548 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-accent="blue">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>macOS 27 Golden Gate</title>
-<link rel="icon" href="icons/Finder.png">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/glass.css">
-<link rel="stylesheet" href="css/system.css">
-<link rel="stylesheet" href="css/window.css">
-<link rel="stylesheet" href="css/apps.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>macOS 27 Golden Gate</title>
+  <base href="https://cdn.jsdelivr.net/gh/slyens/opus-5-macosdemo@main/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="icon" href="icons/Finder.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/system.css">
+  <link rel="stylesheet" href="css/window.css">
+  <link rel="stylesheet" href="css/apps.css">
 </head>
 <body>
+  <!-- SVG filters: real refraction for Liquid Glass -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="3" result="sn"/>
+        <feDisplacementMap in="SourceGraphic" in2="sn" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="lg-refract-soft" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="3" result="n"/>
+        <feGaussianBlur in="n" stdDeviation="4" result="sn"/>
+        <feDisplacementMap in="SourceGraphic" in2="sn" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="genie-warp" x="-50%" y="-50%" width="200%" height="200%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02 0.004" numOctaves="1" result="w"/>
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <radialGradient id="specular" cx="30%" cy="20%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".55"/>
+        <stop offset="60%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
 
-<!-- ============ SVG FILTERS: real refraction for Liquid Glass ============ -->
-<svg class="svg-defs" aria-hidden="true">
-  <defs>
-    <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
-      <feGaussianBlur in="noise" stdDeviation="3" result="sn"/>
-      <feDisplacementMap in="SourceGraphic" in2="sn" scale="14" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="lg-refract-soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="1" seed="3" result="n"/>
-      <feGaussianBlur in="n" stdDeviation="4" result="sn"/>
-      <feDisplacementMap in="SourceGraphic" in2="sn" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="genie-warp" x="-50%" y="-50%" width="200%" height="200%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.004" numOctaves="1" result="w"/>
-      <feDisplacementMap in="SourceGraphic" in2="w" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <radialGradient id="specular" cx="30%" cy="20%">
-      <stop offset="0%" stop-color="#fff" stop-opacity=".55"/>
-      <stop offset="60%" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-</svg>
-
-<!-- ============ BOOT ============ -->
-<div id="boot" class="boot">
-  <svg class="boot-apple" viewBox="0 0 170 208"><path fill="currentColor" d="M150.4 78.6c-1.1.8-20.4 11.7-20.4 35.9 0 28 24.6 37.9 25.3 38.2-.1.6-3.9 13.6-13 26.9-8.1 11.7-16.6 23.4-29.5 23.4s-16.2-7.5-31.1-7.5c-14.5 0-19.7 7.7-31.5 7.7s-20-10.8-29.5-24.1C9.7 163.3 0 138 0 114c0-38.5 25-58.9 49.6-58.9 13 0 23.9 8.5 32.1 8.5 7.8 0 20-9 34.8-9 5.6 0 24.9.5 33.9 24zM110 43.2c6.1-7.3 10.4-17.4 10.4-27.5 0-1.4-.1-2.8-.4-4-9.9.4-21.7 6.6-28.8 14.8-5.6 6.4-10.8 16.5-10.8 26.7 0 1.5.3 3.1.4 3.6.6.1 1.6.2 2.6.2 8.9 0 20.1-5.9 26.6-13.8z"/></svg>
-  <div class="boot-bar"><i></i></div>
-</div>
-
-<!-- ============ LOGIN ============ -->
-<div id="login" class="login hidden">
-  <div class="login-bg"></div>
-  <div class="login-clock"><div class="lc-day"></div><div class="lc-time"></div></div>
-  <div class="login-user">
-    <div class="lu-avatar"><span>D</span></div>
-    <div class="lu-name">Daniel Farina</div>
-    <form class="lu-form" autocomplete="off">
-      <input type="password" class="lu-pw" placeholder="Enter Password" aria-label="Password">
-      <button class="lu-go" type="submit" aria-label="Log in">
-        <svg viewBox="0 0 16 16"><path d="M5.5 3.5 10 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </form>
-    <div class="lu-hint">Hint: press Return</div>
+  <!-- Boot -->
+  <div id="boot" class="boot">
+    <svg class="boot-apple" viewBox="0 0 170 208"><path fill="currentColor" d="M150.4 78.6c-1.1.8-20.4 11.7-20.4 35.9 0 28 24.6 37.9 25.3 38.2-.1.6-3.9 13.6-13 26.9-8.1 11.7-16.6 23.4-29.5 23.4s-16.2-7.5-31.1-7.5c-14.5 0-19.7 7.7-31.5 7.7s-20-10.8-29.5-24.1C9.7 163.3 0 138 0 114c0-38.5 25-58.9 49.6-58.9 13 0 23.9 8.5 32.1 8.5 7.8 0 20-9 34.8-9 5.6 0 24.9.5 33.9 24zM110 43.2c6.1-7.3 10.4-17.4 10.4-27.5 0-1.4-.1-2.8-.4-4-9.9.4-21.7 6.6-28.8 14.8-5.6 6.4-10.8 16.5-10.8 26.7 0 1.5.3 3.1.4 3.6.6.1 1.6.2 2.6.2 8.9 0 20.1-5.9 26.6-13.8z"/></svg>
+    <div class="boot-bar"><i></i></div>
   </div>
-  <div class="login-foot"><button id="lg-sleep">Sleep</button><button id="lg-restart">Restart</button><button id="lg-shutdown">Shut Down</button></div>
-</div>
 
-<!-- ============ DESKTOP ============ -->
-<div id="screen" class="screen hidden">
-  <div id="wallpaper" class="wallpaper"></div>
-  <div id="desktop" class="desktop"></div>
-  <div id="widgets" class="widget-layer"></div>
-  <div id="windows" class="window-layer"></div>
-
-  <!-- Menu bar -->
-  <div id="menubar" class="menubar glass glass-menubar">
-    <div class="mb-left">
-      <button class="mb-item mb-apple" data-menu="apple" aria-label="Apple menu">
-        <svg viewBox="0 0 170 208"><path fill="currentColor" d="M150.4 78.6c-1.1.8-20.4 11.7-20.4 35.9 0 28 24.6 37.9 25.3 38.2-.1.6-3.9 13.6-13 26.9-8.1 11.7-16.6 23.4-29.5 23.4s-16.2-7.5-31.1-7.5c-14.5 0-19.7 7.7-31.5 7.7s-20-10.8-29.5-24.1C9.7 163.3 0 138 0 114c0-38.5 25-58.9 49.6-58.9 13 0 23.9 8.5 32.1 8.5 7.8 0 20-9 34.8-9 5.6 0 24.9.5 33.9 24zM110 43.2c6.1-7.3 10.4-17.4 10.4-27.5 0-1.4-.1-2.8-.4-4-9.9.4-21.7 6.6-28.8 14.8-5.6 6.4-10.8 16.5-10.8 26.7 0 1.5.3 3.1.4 3.6.6.1 1.6.2 2.6.2 8.9 0 20.1-5.9 26.6-13.8z"/></svg>
-      </button>
-      <div id="app-menus" class="mb-menus"></div>
+  <!-- Login -->
+  <div id="login" class="login hidden">
+    <div class="login-bg"></div>
+    <div class="login-clock"><div class="lc-day"></div><div class="lc-time"></div></div>
+    <div class="login-user">
+      <div class="lu-avatar"><span>D</span></div>
+      <div class="lu-name">Daniel Farina</div>
+      <form class="lu-form" autocomplete="off">
+        <input type="password" class="lu-pw" placeholder="Enter Password" aria-label="Password">
+        <button class="lu-go" type="submit" aria-label="Log in">
+          <svg viewBox="0 0 16 16"><path d="M5.5 3.5 10 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <div class="lu-hint">Hint: press Return</div>
     </div>
-    <div class="mb-right" id="mb-status"></div>
+    <div class="login-foot"><button id="lg-sleep">Sleep</button><button id="lg-restart">Restart</button><button id="lg-shutdown">Shut Down</button></div>
   </div>
 
-  <!-- Dock -->
-  <div id="dock-zone" class="dock-zone">
-    <div id="dock" class="dock glass glass-dock">
-      <div id="dock-items" class="dock-items"></div>
-      <div class="dock-sep"></div>
-      <div id="dock-trash" class="dock-trash"></div>
+  <!-- Desktop -->
+  <div id="screen" class="screen hidden">
+    <div id="wallpaper" class="wallpaper"></div>
+    <div id="desktop" class="desktop"></div>
+    <div id="widgets" class="widget-layer"></div>
+    <div id="windows" class="window-layer"></div>
+
+    <!-- Menu bar -->
+    <div id="menubar" class="menubar glass glass-menubar">
+      <div class="mb-left">
+        <button class="mb-item mb-apple" data-menu="apple" aria-label="Apple menu">
+          <svg viewBox="0 0 170 208"><path fill="currentColor" d="M150.4 78.6c-1.1.8-20.4 11.7-20.4 35.9 0 28 24.6 37.9 25.3 38.2-.1.6-3.9 13.6-13 26.9-8.1 11.7-16.6 23.4-29.5 23.4s-16.2-7.5-31.1-7.5c-14.5 0-19.7 7.7-31.5 7.7s-20-10.8-29.5-24.1C9.7 163.3 0 138 0 114c0-38.5 25-58.9 49.6-58.9 13 0 23.9 8.5 32.1 8.5 7.8 0 20-9 34.8-9 5.6 0 24.9.5 33.9 24zM110 43.2c6.1-7.3 10.4-17.4 10.4-27.5 0-1.4-.1-2.8-.4-4-9.9.4-21.7 6.6-28.8 14.8-5.6 6.4-10.8 16.5-10.8 26.7 0 1.5.3 3.1.4 3.6.6.1 1.6.2 2.6.2 8.9 0 20.1-5.9 26.6-13.8z"/></svg>
+        </button>
+        <div id="app-menus" class="mb-menus"></div>
+      </div>
+      <div class="mb-right" id="mb-status"></div>
     </div>
+
+    <!-- Dock -->
+    <div id="dock-zone" class="dock-zone">
+      <div id="dock" class="dock glass glass-dock">
+        <div id="dock-items" class="dock-items"></div>
+        <div class="dock-sep"></div>
+        <div id="dock-trash" class="dock-trash"></div>
+      </div>
+    </div>
+
+    <!-- Overlays -->
+    <div id="menu-layer" class="menu-layer"></div>
+    <div id="spotlight" class="spotlight hidden"></div>
+    <div id="control-center" class="cc-panel glass hidden"></div>
+    <div id="notif-center" class="nc-panel hidden"></div>
+    <div id="mission-control" class="mc hidden"></div>
+    <div id="launchpad" class="launchpad hidden"></div>
+    <div id="switcher" class="switcher hidden"></div>
+    <div id="toasts" class="toasts"></div>
+    <div id="dialogs" class="dialog-layer"></div>
+    <div id="siri" class="siri hidden"></div>
   </div>
 
-  <!-- Overlays -->
-  <div id="menu-layer" class="menu-layer"></div>
-  <div id="spotlight" class="spotlight hidden"></div>
-  <div id="control-center" class="cc-panel glass hidden"></div>
-  <div id="notif-center" class="nc-panel hidden"></div>
-  <div id="mission-control" class="mc hidden"></div>
-  <div id="launchpad" class="launchpad hidden"></div>
-  <div id="switcher" class="switcher hidden"></div>
-  <div id="toasts" class="toasts"></div>
-  <div id="dialogs" class="dialog-layer"></div>
-  <div id="siri" class="siri hidden"></div>
-</div>
+  <!-- Migrate old wallpaper choices to the official macOS 27 Golden Gate set. -->
+  <script>
+    (() => {
+      const STORAGE_KEY = 'macos27.state.v2';
+      const GOLDEN_GATE_DARK = 'https://cdn.osxdaily.com/wp-content/uploads/2026/07/macos-27-golden-gate-dark-wallpaper.jpeg';
+      const GOLDEN_GATE_LIGHT = 'https://cdn.osxdaily.com/wp-content/uploads/2026/07/macos-27-golden-gate-wallpaper-light-2.jpeg';
+      const allowed = new Set([
+        GOLDEN_GATE_DARK,
+        GOLDEN_GATE_LIGHT,
+        'https://www.iclarified.com/images/news/101095/479302/479302.jpg',
+        'https://www.iclarified.com/images/news/101095/479305/479305.jpg',
+        'https://www.iclarified.com/images/news/101095/480630/480630.jpg',
+        'https://www.iclarified.com/images/news/101095/480631/480631.jpg'
+      ]);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        if (!allowed.has(saved.wallpaper)) {
+          saved.wallpaper = saved.theme === 'light' ? GOLDEN_GATE_LIGHT : GOLDEN_GATE_DARK;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      } catch (error) {
+        console.warn('Wallpaper migration skipped:', error);
+      }
+    })();
+  </script>
 
-<script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js"></script>
+
+  <!-- Dock magnification: enlarged icons claim horizontal space and push neighbours aside. -->
+  <style id="dock-hover-refinement">
+    #dock {
+      --dock-item-gap: 8px;
+      --dock-side-padding: 14px;
+      box-sizing: border-box;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 8px var(--dock-side-padding) 9px;
+      overflow: visible;
+    }
+
+    #dock .dock-items {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--dock-item-gap);
+      overflow: visible;
+    }
+
+    /* Each app slot follows its own --sz width, so nearby apps are pushed sideways. */
+    #dock .dock-app {
+      position: relative;
+      width: var(--sz, 52px) !important;
+      height: var(--dock-base-size, 52px) !important;
+      flex: 0 0 var(--sz, 52px) !important;
+      align-self: flex-end;
+      overflow: visible;
+      transition:
+        width .12s cubic-bezier(.2,.8,.2,1),
+        flex-basis .12s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* The image grows upward from the same bottom baseline; its layout slot stays base-height. */
+    #dock .dock-app > img {
+      position: absolute;
+      display: block;
+      left: 50%;
+      bottom: 0;
+      width: var(--sz, 52px) !important;
+      height: var(--sz, 52px) !important;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      transform: translateX(-50%) !important;
+      transform-origin: center bottom;
+      transition: width .12s cubic-bezier(.2,.8,.2,1), height .12s cubic-bezier(.2,.8,.2,1);
+      will-change: width, height;
+    }
+
+    #dock .dock-app .dock-dot {
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      margin: 0 !important;
+      transform: translateX(-50%);
+    }
+
+    #dock,
+    #dock-zone,
+    #dock .dock-items,
+    #dock .dock-trash {
+      overflow: visible;
+    }
+
+    /* App names rise with the enlarged icon. */
+    #dock .dock-app .dock-tip {
+      bottom: calc(100% + 14px + var(--dock-icon-extra, 0px));
+      z-index: 40;
+      transform: translate(-50%, 9px) scale(.94);
+      transition: opacity .16s ease, transform .2s cubic-bezier(.2,.8,.2,1);
+    }
+    #dock .dock-app:hover .dock-tip {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    :root[data-dockpos="left"] #dock .dock-app .dock-tip {
+      bottom: auto;
+      left: calc(100% + 14px + var(--dock-icon-extra, 0px));
+      right: auto;
+      top: 50%;
+      transform: translate(9px, -50%) scale(.94);
+    }
+    :root[data-dockpos="left"] #dock .dock-app:hover .dock-tip {
+      transform: translate(0, -50%) scale(1);
+    }
+    :root[data-dockpos="right"] #dock .dock-app .dock-tip {
+      bottom: auto;
+      right: calc(100% + 14px + var(--dock-icon-extra, 0px));
+      left: auto;
+      top: 50%;
+      transform: translate(-9px, -50%) scale(.94);
+    }
+    :root[data-dockpos="right"] #dock .dock-app:hover .dock-tip {
+      transform: translate(0, -50%) scale(1);
+    }
+
+    :root[data-dockpos="bottom"] #dock-zone {
+      align-items: flex-end;
+      padding-bottom: 7px;
+    }
+    :root[data-dockpos="left"] #dock .dock-items,
+    :root[data-dockpos="right"] #dock .dock-items {
+      gap: 8px;
+    }
+
+    @media (max-width: 1050px) {
+      #dock { --dock-side-padding: 9px; gap: 8px; }
+      #dock .dock-items { gap: 6px; }
+    }
+  </style>
+  <script>
+    (() => {
+      const dock = document.getElementById('dock');
+      if (!dock) return;
+
+      function syncIcon(app) {
+        if (!(app instanceof HTMLElement) || !app.classList.contains('dock-app')) return;
+        const current = Number.parseFloat(app.style.getPropertyValue('--sz')) || 52;
+        if (!app.dataset.dockIconBase) app.dataset.dockIconBase = String(current);
+        const base = Number.parseFloat(app.dataset.dockIconBase) || 52;
+        const extra = `${Math.max(0, current - base).toFixed(1)}px`;
+        if (app.style.getPropertyValue('--dock-base-size') !== `${base}px`) {
+          app.style.setProperty('--dock-base-size', `${base}px`);
+        }
+        if (app.style.getPropertyValue('--dock-icon-extra') !== extra) {
+          app.style.setProperty('--dock-icon-extra', extra);
+        }
+      }
+
+      function scan(node) {
+        if (!(node instanceof Element)) return;
+        if (node.matches('.dock-app')) syncIcon(node);
+        node.querySelectorAll?.('.dock-app').forEach(syncIcon);
+      }
+
+      const observer = new MutationObserver(records => {
+        for (const record of records) {
+          if (record.type === 'childList') record.addedNodes.forEach(scan);
+          else if (record.type === 'attributes' && record.target.matches('.dock-app')) syncIcon(record.target);
+        }
+      });
+
+      observer.observe(dock, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['style']
+      });
+      dock.querySelectorAll('.dock-app').forEach(syncIcon);
+    })();
+  </script>
+
+  <!-- macOS 27 Liquid Glass refinement + Golden Gate wallpaper collection. -->
+  <style id="golden-gate-liquid-glass">
+    /* Liquid Glass: clear, blue-violet light, soft refraction and a fine glass rim. */
+    .glass {
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(132deg,
+          rgba(229, 241, 255, .20) 0%,
+          rgba(124, 160, 255, .105) 34%,
+          rgba(135, 105, 226, .12) 70%,
+          rgba(231, 242, 255, .12) 100%),
+        color-mix(in srgb, var(--glass-bg) 38%, transparent);
+      -webkit-backdrop-filter: blur(var(--lg-blur, 30px)) saturate(var(--lg-sat, 220%)) contrast(1.08);
+      backdrop-filter: blur(var(--lg-blur, 30px)) saturate(var(--lg-sat, 220%)) contrast(1.08);
+      border: 1px solid rgba(255, 255, 255, .24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .42),
+        inset 0 -1px 0 rgba(255, 255, 255, .075),
+        inset 1px 0 0 rgba(183, 210, 255, .18),
+        inset -1px 0 0 rgba(255, 190, 225, .13),
+        0 8px 28px rgba(8, 15, 50, .20),
+        0 2px 6px rgba(15, 20, 55, .10);
+    }
+
+    /* The soft diagonal shine gives the surface its polished glass appearance. */
+    .glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(112deg,
+          rgba(255,255,255,.32) 0%,
+          rgba(255,255,255,.10) 17%,
+          transparent 43%,
+          rgba(194,208,255,.075) 73%,
+          rgba(255,255,255,.16) 100%),
+        radial-gradient(95% 145% at 0% 0%, rgba(93,174,255,.22), transparent 57%),
+        radial-gradient(90% 130% at 100% 100%, rgba(169,115,255,.16), transparent 60%);
+      opacity: .9;
+      mix-blend-mode: screen;
+    }
+
+    /* Moving reflected light follows the pointer, without changing panel size. */
+    .glass::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%),
+          rgba(255,255,255,.24), transparent 66%),
+        linear-gradient(180deg, rgba(255,255,255,.10), transparent 36%);
+      opacity: 0;
+      transition: opacity .32s ease;
+    }
+    .glass:hover::after { opacity: 1; }
+    .glass > * { position: relative; z-index: 1; }
+
+    :root[data-theme="light"] .glass {
+      background:
+        linear-gradient(132deg,
+          rgba(255,255,255,.56) 0%,
+          rgba(178,205,255,.23) 37%,
+          rgba(196,174,255,.18) 72%,
+          rgba(255,255,255,.38) 100%),
+        color-mix(in srgb, var(--glass-bg) 42%, transparent);
+      border-color: rgba(255,255,255,.58);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.78),
+        inset 0 -1px 0 rgba(70,90,145,.08),
+        0 8px 28px rgba(48,65,112,.13),
+        0 1px 4px rgba(48,65,112,.08);
+    }
+
+    .glass-dock {
+      --lg-blur: 42px;
+      --lg-sat: 235%;
+      border-radius: 22px;
+      border-color: rgba(255,255,255,.31);
+      background:
+        linear-gradient(135deg, rgba(231,242,255,.22), rgba(132,158,255,.12) 42%, rgba(158,120,240,.15) 76%, rgba(255,255,255,.12)),
+        color-mix(in srgb, var(--glass-bg) 32%, transparent);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.48),
+        inset 0 -1px 0 rgba(255,255,255,.10),
+        0 12px 34px rgba(5,12,42,.22),
+        0 2px 7px rgba(5,12,42,.12);
+    }
+
+    .glass-menubar {
+      --lg-blur: 30px;
+      --lg-sat: 215%;
+      border-color: rgba(255,255,255,.17);
+      border-top: 0;
+      border-radius: 0;
+      background:
+        linear-gradient(180deg, rgba(228,239,255,.16), rgba(130,152,230,.075)),
+        color-mix(in srgb, var(--glass-bg) 26%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.10);
+    }
+
+    .glass-pop, .menu, .sp-box, .cc-panel, .dialog, .siri-box {
+      -webkit-backdrop-filter: blur(44px) saturate(220%) contrast(1.08);
+      backdrop-filter: blur(44px) saturate(220%) contrast(1.08);
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.35),
+        0 10px 30px rgba(5,12,42,.20);
+    }
+
+    .lens-edge { position: relative; }
+    .lens-edge::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 1px 0 0 rgba(132,190,255,.25),
+        inset -1px 0 0 rgba(255,166,210,.20);
+    }
+
+    .st-wallgrid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+    .st-wall { overflow: hidden; }
+    .st-wall img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .st-wall span { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass::after { transition: none; }
+    }
+  </style>
+
+  <script type="module">
+    const { state, applyTheme } = await import('./js/state.js');
+
+    const wallpapers = [
+      {
+        name: 'Golden Gate Light',
+        url: 'https://cdn.osxdaily.com/wp-content/uploads/2026/07/macos-27-golden-gate-wallpaper-light-2.jpeg',
+        thumb: 'https://media.512pixels.net/downloads/macos-wallpapers-thumbs/27-Golden-Gate-thumb.jpg'
+      },
+      {
+        name: 'Golden Gate Dark',
+        url: 'https://cdn.osxdaily.com/wp-content/uploads/2026/07/macos-27-golden-gate-dark-wallpaper.jpeg',
+        thumb: 'https://media.512pixels.net/downloads/macos-wallpapers-thumbs/27-Golden-Gate-thumb-dark.png'
+      },
+      {
+        name: 'Golden Gate Sunset',
+        url: 'https://www.iclarified.com/images/news/101095/479302/479302.jpg',
+        thumb: 'https://www.iclarified.com/images/news/101095/479302/479302.jpg'
+      },
+      {
+        name: 'Golden Gate Night',
+        url: 'https://www.iclarified.com/images/news/101095/479305/479305.jpg',
+        thumb: 'https://www.iclarified.com/images/news/101095/479305/479305.jpg'
+      },
+      {
+        name: 'Golden Gate Evening',
+        url: 'https://www.iclarified.com/images/news/101095/480630/480630.jpg',
+        thumb: 'https://www.iclarified.com/images/news/101095/480630/480630.jpg'
+      },
+      {
+        name: 'Golden Gate Day',
+        url: 'https://www.iclarified.com/images/news/101095/480631/480631.jpg',
+        thumb: 'https://www.iclarified.com/images/news/101095/480631/480631.jpg'
+      }
+    ];
+
+    function replaceWallpaperPicker() {
+      document.querySelectorAll('.st-wallgrid').forEach(grid => {
+        if (grid.dataset.goldenGateCollection === 'true') return;
+        grid.dataset.goldenGateCollection = 'true';
+        grid.replaceChildren();
+
+        for (const wallpaper of wallpapers) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'st-wall' + (state.wallpaper === wallpaper.url ? ' on' : '');
+          button.setAttribute('aria-label', `Set wallpaper: ${wallpaper.name}`);
+
+          const image = document.createElement('img');
+          image.src = wallpaper.thumb;
+          image.alt = wallpaper.name;
+          image.loading = 'lazy';
+
+          const label = document.createElement('span');
+          label.textContent = wallpaper.name;
+          button.append(image, label);
+
+          button.addEventListener('click', () => {
+            state.wallpaper = wallpaper.url;
+            applyTheme();
+            grid.querySelectorAll('.st-wall').forEach(item => item.classList.remove('on'));
+            button.classList.add('on');
+          });
+
+          grid.append(button);
+        }
+      });
+    }
+
+    replaceWallpaperPicker();
+    const wallpaperObserver = new MutationObserver(replaceWallpaperPicker);
+    wallpaperObserver.observe(document.body, { childList: true, subtree: true });
+  </script>
+
+  <!-- The Dock uses the repository's original macOS PNG app icons. -->
+  <style id="dock-real-app-icons">
+    #dock .dock-app { cursor: pointer; }
+    #dock .dock-app > img {
+      display: block;
+      object-fit: contain;
+      object-position: center;
+      opacity: 1;
+      image-rendering: auto;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    #dock .dock-app .dock-tip { pointer-events: none; }
+  </style>
+  <script type="module" id="dock-icon-setup">
+    // Use the real PNG icons already included in the public macOS demo repo.
+    // The original Dock renderer resolves each app's exact icon filename via iconURL().
+    const { state } = await import('./js/state.js');
+    const defaultDockApps = [
+      'finder', 'safari', 'mail', 'messages', 'maps', 'photos', 'facetime',
+      'calendar', 'notes', 'reminders', 'freeform', 'music', 'podcasts',
+      'appstore', 'settings', 'terminal', 'calculator'
+    ];
+
+    // Restore the standard app row only when the saved Dock list is empty.
+    // Existing user customizations and icon order are otherwise preserved.
+    if (!Array.isArray(state.dockApps) || state.dockApps.length === 0) {
+      state.dockApps = defaultDockApps;
+    }
+
+    const dock = document.getElementById('dock');
+    const prepareDockIcons = () => {
+      dock?.querySelectorAll('.dock-app > img').forEach(img => {
+        img.loading = 'eager';
+        img.decoding = 'async';
+        img.draggable = false;
+        if (img.dataset.dockIconPrepared === 'true') return;
+        img.dataset.dockIconPrepared = 'true';
+        img.addEventListener('error', () => img.classList.add('dock-icon-unavailable'));
+        img.addEventListener('load', () => img.classList.remove('dock-icon-unavailable'));
+      });
+    };
+
+    if (dock) {
+      new MutationObserver(prepareDockIcons).observe(dock, { childList: true, subtree: true });
+      prepareDockIcons();
+    }
+  </script>
+
 </body>
 </html>
